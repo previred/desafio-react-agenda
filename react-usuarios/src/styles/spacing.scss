@@ -1,0 +1,12 @@
+@mixin spacing-utilities($prefix, $property) {
+    @for $i from 0 through 5 {
+        .#{$prefix}-#{$i} {
+            #{$property}: #{$i * 0.5}rem;
+        }
+    }
+}
+  
+@include spacing-utilities('mt', 'margin-top');
+@include spacing-utilities('ms', 'margin-left');
+@include spacing-utilities('mb', 'margin-bottom');
+@include spacing-utilities('me', 'margin-right');

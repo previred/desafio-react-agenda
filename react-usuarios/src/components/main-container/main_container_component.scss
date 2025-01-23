@@ -1,0 +1,14 @@
+@use './../../styles/media-query-mixin.scss' as *;
+
+.main-container {
+    padding-inline: 1rem;
+    padding-block: 3rem;
+
+    @include media-query(sm) {
+        padding-inline: 2rem;
+    }
+
+    @include media-query(lg) {
+        padding-inline: 4rem;
+    }
+}
