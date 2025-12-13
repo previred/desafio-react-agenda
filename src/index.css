@@ -1,0 +1,58 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.app-shell {
+  padding: 24px;
+  min-height: 100%;
+  background: #f5f7fa;
+}
+
+.users-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(16, 24, 40, 0.06);
+}
+
+.users-list-item {
+  padding: 12px 10px;
+  border-radius: 6px;
+}
+
+.users-list-item:hover {
+  background-color: #fafafa;
+}
+
+.user-name {
+  display: block;
+  font-weight: 600;
+}
+
+.user-desc {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.user-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.user-title .ant-btn {
+  margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+  .users-card {
+    padding: 12px;
+  }
+}

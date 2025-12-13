@@ -1,56 +1,183 @@
-## Previred Frontend Test - Agenda de contactos
+# Agenda de contactos — Refactor profesional (React + TypeScript)
 
-### Introducción
+Aplicación de ejemplo que implementa una agenda de contactos usando **React**, **TypeScript**, **Ant Design** y una **API simulada con json-server**.
 
-La siguiente prueba busca evaluar los conocimientos que hayas desarrollado en javascript/typescript, css y html, y su aplicación en un proyecto React.
+Este repositorio es una versión **profesional y refactorizada** del ejercicio **"Previred Frontend Test - Agenda de contactos"**, aplicando buenas prácticas de **arquitectura**, **tipado**, **manejo de estado**, **testing** y **documentación**.
 
-### Descripción e instalación
+---
 
-Se adjunta un proyecto de nodejs, con una pequeña base de datos y una api ya desarrollada. Para ejecutar el proyecto, una vez descargado hay que correr las siguientes líneas por línea de comandos en el root del proyecto:
+## Tabla de contenidos
 
-```
+- [Características](#características)
+- [Tecnologías](#tecnologías)
+- [Requisitos](#requisitos)
+- [Instalación y ejecución](#instalación-y-ejecución)
+- [Variables de entorno](#variables-de-entorno)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [API (endpoints)](#api-endpoints)
+- [Scripts útiles](#scripts-útiles)
+- [Testing](#testing)
+- [Lint y formato](#lint-y-formato)
+
+---
+
+## Características
+
+- Listado de usuarios **paginado** con búsqueda por texto
+- Agregar usuarios mediante formulario en **Drawer**
+- Eliminación de usuarios con confirmación
+- UI basada en **Ant Design**
+- **Responsive design** (mobile-first)
+- TypeScript con **tipado estricto**
+- Manejo de estado global con **Context API + useReducer**
+- Hooks personalizados (`useDebounce`, `useToggle`)
+- Capa de servicios centralizada con **Axios**
+- Tests unitarios con **Vitest**
+
+---
+
+## Tecnologías
+
+- React 18
+- TypeScript 5
+- Vite
+- Ant Design
+- Axios
+- json-server (API mock)
+- Vitest + Testing Library
+- ESLint + Prettier
+
+---
+
+## Requisitos
+
+- Node.js **18+** (recomendado)
+- npm / yarn / pnpm
+
+---
+
+## Instalación y ejecución
+
+1. Instala las dependencias:
+
+```bash
 npm install
+```
+
+2. Inicia el servidor de la API simulada (json-server):
+
+```bash
+npm run server
+# o manualmente
 node server.js
 ```
 
-Los requisitos son únicamente tener instalado una versión de `node >= 4` y `npm`.
-Si todo funcionó correctamente, va a correr el servidor, y vas a poder acceder a través de cualquier navegador en la dirección: [localhost:9000](http://localhost:9000).
+3. En otra terminal, inicia la aplicación (Vite dev server):
 
-### Desarrollo
+```bash
+npm run start
+```
 
-El objectivo del test es crear una aplicación React desde cero y desarrollar 2 vistas utilizando la api incluida en el proyecto.
+4. Abre la aplicación en tu navegador:
 
-La primera vista consiste en una lista paginada de usuarios con un buscador. Se debe visualizar la imagen del usuario con su respectivo nombre, y la descripción al lado, como se ve a continuación:
+```
+http://localhost:5173
+```
 
-![alt text](./contacts_index.png "Users list")
+5. Para desarrollo rápido, usa el script que ejecuta **API + app** en paralelo:
 
-La segunda vista consiste en el formulario para agregar un usuario. Se gatilla un drawer al presionar el botón de `Agregar Contacto` de la vista anterior. La única validación que debe hacer este formulario, es que verifique que se incluyen todos los campos. Una vez completado, al presionar el botón `Guardar` debe enviar la información por AJAX a la api para crear el usuario. La vista se muestra a continuación:
+```bash
+npm run dev
+```
 
-![alt text](./new_contact.png "New Contact")
+---
 
-### Descripción de la API
+## Variables de entorno
 
-El proyecto incluye la api y la base de datos de almacenamiento. La api es REST, y a continuación se especifican sus métodos:
+Las variables de entorno pueden configurarse en un archivo `.env` en la raíz del proyecto.
 
-| Método HTTP | Ruta           | Descripción                                                                                                                                                                                                            |
-| ----------- | :------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET         | /api/users     | Devuelve la lista de todos los usuarios. Para paginar necesita recibir adicionalmente los parámetros `_page` y `_limit` : `/api/users?_page=2&_limit=10`. Para buscar, necesita el parámetro `q`: `/api/users?q=texto` |
-| GET         | /api/users/:id | Devuelve únicamente el usuario especificado por el id                                                                                                                                                                  |
-| POST        | /api/users     | Crea un usuario nuevo. Debe incluir el header `Content-Type: application/json`, y los parámetros en formato JSON. Ej: `{"name": "Algún nombre","description": "Alguna descripción","photo": "Alguna URL"}`             |
-| DELETE      | /api/users/:id | Elimina el usuario correspondiente al id dado.                                                                                                                                                                         |
+- `VITE_API_BASE_URL` — URL base del API (por defecto `http://localhost:9000/api`)
+- `PORT` — Puerto del json-server si se inicia manualmente (por defecto `9000`)
 
-### Criterios de evaluación
+Ejemplo `.env`:
 
-Se pide específicamente el uso de [React](https://facebook.github.io/react/). versión 17+. Dará un valor adicional, aunque no es obligatorio, el uso además de API-Context para la administración de estados en la aplicación. Adicionalmente se evaluarán los siguientes puntos:
+```env
+VITE_API_BASE_URL=http://localhost:9000/api
+```
 
-1. Utilización de patrones, buenas prácticas en el código y arquitectura acorde
-2. Documentación en el código
-3. Diseño lo más similar posible a las imágenes mostradas más arriba
-4. Tiempo en realizar la tarea
-5. Uso de custom Hooks
-6. Uso de Ant Design como librería de estilos
-7. Control de excepciones en las llamadas a los servicios (mensaje acorde al error)
+---
 
-### Plazos y envío
+## Estructura del proyecto
 
-Esta prueba considera un plazo máximo que podrás encontrar en el correo de contacto, y es además un criterio de evaluación, por lo que se espera una buen balance entre calidad y el tiempo usado. Una vez terminada la tarea, debes enviar un pull request al repositorio con tu nombre completo, correo y cargo al que postulas, además de notificar por correo que has finalizado la prueba. Cabe destacar, que todos los PRs serán rechazados una vez que se revisen, lo que no significa que tu proceso haya sido descartado, es sólo parte del procedimiento una vez que tu solución es revisada.
+```
+server/            # json-server y db.json
+src/
+ ├─ components/    # UI y vistas (UsersPage, UsersList, AddUserDrawer, SearchBar)
+ ├─ context/       # Context API (UsersContext)
+ ├─ hooks/         # Hooks personalizados (useDebounce, useToggle)
+ ├─ services/      # Acceso a datos y Axios
+ ├─ types/         # Tipos compartidos
+ ├─ App.tsx        # Root component
+ └─ main.tsx       # Bootstrap de la app
+```
+
+Archivos clave:
+
+- `server.js` — Wrapper de json-server (expone `/api`)
+- `package.json` — Dependencias y scripts
+
+---
+
+## API (endpoints)
+
+La API mock expone rutas bajo `/api`:
+
+- `GET /api/users` — Listar usuarios
+  - Paginación: `_page`, `_limit`
+  - Búsqueda: `q`
+  - Ordenamiento: `_sort`, `_order`
+  - Ejemplo:
+
+    ```
+    /api/users?_page=1&_limit=10&q=John
+    ```
+
+- `POST /api/users` — Crear usuario
+- `DELETE /api/users/:id` — Eliminar usuario
+
+El header `X-Total-Count` se utiliza para obtener el total de elementos al paginar.
+
+---
+
+## Scripts útiles
+
+- `npm install` — Instala dependencias
+- `npm run start` — Inicia Vite (dev server)
+- `npm run server` — Inicia json-server
+- `npm run dev` — Corre API y app en paralelo
+- `npm run build` — Build de producción
+- `npm run preview` — Preview de la build
+- `npm run test` — Ejecuta tests
+- `npm run lint` — Ejecuta ESLint
+
+---
+
+## Testing
+
+El proyecto utiliza **Vitest** y **Testing Library** para pruebas unitarias y de componentes.
+
+```bash
+npm test
+```
+
+La cobertura puede ampliarse configurando `vitest --coverage`.
+
+---
+
+## Lint y formato
+
+Se utilizan **ESLint** y **Prettier** para mantener consistencia y calidad de código:
+
+```bash
+npm run lint
+```
