@@ -5,9 +5,9 @@ import { User } from '../models/User';
  * @typedef {Object} ListParams
  * @property {number} [page] - Page number (1-based)
  * @property {number} [limit] - Number of items per page
- * @property {string} [q] - Search query (filters by name/description)
+ * @property {string} [query] - Search query (filters by name/description)
  */
-export type ListParams = { page?: number; limit?: number; q?: string };
+export type ListParams = { page?: number; limit?: number; query?: string };
 
 /**
  * Repository port interface for user persistence operations

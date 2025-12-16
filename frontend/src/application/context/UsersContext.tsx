@@ -4,7 +4,9 @@
  * @module application/context/UsersContext
  */
 import React, { createContext, useCallback, useEffect, useState, useMemo } from 'react';
+
 import { User } from '../../domain/models/User';
+
 import { UserApiAdapter } from '../../adapters/api/UserApiAdapter';
 
 /**
@@ -15,10 +17,10 @@ import { UserApiAdapter } from '../../adapters/api/UserApiAdapter';
  * @property {number} page - Current page index (1-based)
  * @property {number} limit - Page size
  * @property {number} [total] - Total number of users (if provided by API)
- * @property {string} [q] - Current search query
+ * @property {string} [query] - Current search query
  * @property {Function} setPage - Change current page
  * @property {Function} setLimit - Change page size
- * @property {Function} setQ - Change search query
+ * @property {Function} setQuery - Change search query
  * @property {Function} reload - Reload current page
  * @property {Function} createUser - Create a user and reload
  * @property {Function} updateUser - Update a user and reload
@@ -31,10 +33,10 @@ export type UsersContextValue = {
   page: number;
   limit: number;
   total?: number;
-  q?: string;
+  query?: string;
   setPage: (p: number) => void;
   setLimit: (l: number) => void;
-  setQ: (q?: string) => void;
+  setQuery: (query?: string) => void;
   reload: () => Promise<void>;
   createUser: (u: User) => Promise<User>;
   updateUser: (id: number | string, u: User) => Promise<User>;
@@ -50,24 +52,24 @@ export const UsersProvider: React.FC = ({ children }) => {
   const [users, setUsers] = useState<User[]>([]);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
-  const [q, setQ] = useState<string | undefined>(undefined);
+  const [query, setQuery] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(false);
   const [total, setTotal] = useState<number | undefined>(undefined);
 
   /**
-   * Load users from repository with current page/limit/q
+   * Load users from repository with current page/limit/query
    * This function toggles the loading flag while fetching
    */
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const resp = await adapter.list({ page, limit, q });
+      const resp = await adapter.list({ page, limit, query });
       setUsers(resp.data);
       if (resp.total) setTotal(resp.total);
     } finally {
       setLoading(false);
     }
-  }, [page, limit, q]);
+  }, [page, limit, query]);
 
   // load when pagination or query change
   useEffect(() => {
@@ -122,8 +124,8 @@ export const UsersProvider: React.FC = ({ children }) => {
 
   // keep a stable object for context
   const value = useMemo(
-    () => ({ users, loading, page, limit, total, q, setPage, setLimit, setQ, reload, createUser, updateUser, deleteUser, getById }),
-    [users, loading, page, limit, total, q, setPage, setLimit, setQ, reload, createUser, updateUser, deleteUser, getById]
+    () => ({ users, loading, page, limit, total, query, setPage, setLimit, setQuery, reload, createUser, updateUser, deleteUser, getById }),
+    [users, loading, page, limit, total, query, setPage, setLimit, setQuery, reload, createUser, updateUser, deleteUser, getById]
   );
 
   return <UsersContext.Provider value={value}>{children}</UsersContext.Provider>;

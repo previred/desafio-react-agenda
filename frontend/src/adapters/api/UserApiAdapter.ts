@@ -4,9 +4,11 @@
  * and performing all HTTP requests to the backend.
  * @class UserApiAdapter
  */
+import http from '../../services/http';
+
 import { User } from '../../domain/models/User';
 import { UserRepository, ListParams } from '../../domain/ports/UserRepository';
-import http from '../../services/http';
+
 import { CreateUserDto, UpdateUserDto, UserDto } from '../../application/dtos/UserDtos';
 
 export class UserApiAdapter implements UserRepository {
@@ -16,15 +18,15 @@ export class UserApiAdapter implements UserRepository {
    * @returns {Promise<{data: User[]; total?: number}>}
    */
   async list(params?: ListParams) {
-    // Map friendly params to json-server expected params (_page, _limit)
-    const query: any = {};
+    // Map friendly params to json-server expected params (_page, _limit, q)
+    const httpParams: { _page?: number; _limit?: number; q?: string } = {};
     if (params) {
-      if (params.page) query._page = params.page;
-      if (params.limit) query._limit = params.limit;
-      if (params.q) query.q = params.q;
+      if (params.page) httpParams._page = params.page;
+      if (params.limit) httpParams._limit = params.limit;
+      if ((params as any).query) httpParams.q = (params as any).query;
     }
 
-    const resp = await http.get<UserDto[]>('/users', { params: query });
+    const resp = await http.get<UserDto[]>('/users', { params: httpParams });
     // json-server returns X-Total-Count header when paginated
     const total = parseInt(resp.headers['x-total-count'] || '0', 10);
     // map dto to domain model (they are structurally the same here)

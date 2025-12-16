@@ -5,12 +5,14 @@
  */
 import React, { useEffect } from 'react';
 import { Form, Input, Button } from 'antd';
-import { User } from '../../domain/models/User';
 
+import { User } from '../../domain/models/User';
 import { UserFormProps } from '../../application/types/UserFormTypes';
 
 const UserForm: React.FC<UserFormProps> = ({ initialValues, onSubmit, onCancel, submitting }) => {
-  const [form] = Form.useForm();
+  const { useForm, Item } = Form;
+  const [form] = useForm();
+
 
   // keep form values in sync when initialValues change (editing an existing user)
   useEffect(() => {
@@ -23,19 +25,19 @@ const UserForm: React.FC<UserFormProps> = ({ initialValues, onSubmit, onCancel, 
 
   return (
     <Form form={form} layout="vertical" initialValues={initialValues} onFinish={(vals) => onSubmit(vals as User)}>
-      <Form.Item name="name" label="Nombre" rules={[{ required: true, message: 'Requerido' }]}>
+      <Item name="name" label="Nombre" rules={[{ required: true, message: 'Requerido' }]}>
         <Input placeholder="Nombre completo" />
-      </Form.Item>
+      </Item>
 
-      <Form.Item name="description" label="Descripción" rules={[{ required: true, message: 'Requerido' }]}>
+      <Item name="description" label="Descripción" rules={[{ required: true, message: 'Requerido' }]}>
         <Input.TextArea rows={3} placeholder="Descripción breve" />
-      </Form.Item>
+      </Item>
 
-      <Form.Item name="photo" label="Foto (URL)" rules={[{ required: true, message: 'Requerido' }]}>
+      <Item name="photo" label="Foto (URL)" rules={[{ required: true, message: 'Requerido' }]}>
         <Input placeholder="https://..." />
-      </Form.Item>
+      </Item>
 
-      <Form.Item>
+      <Item>
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <Button onClick={onCancel} style={{ marginRight: 8 }}>
             Cancelar
@@ -44,7 +46,7 @@ const UserForm: React.FC<UserFormProps> = ({ initialValues, onSubmit, onCancel, 
             Guardar
           </Button>
         </div>
-      </Form.Item>
+      </Item>
     </Form>
   );
 };

@@ -3,9 +3,10 @@
  * @module application/hooks/useUsers
  * @param {number} initialPage - initial page number, defaults to 1
  * @param {number} initialLimit - initial page size, defaults to 10
- * @returns {Object} { users, loading, page, limit, total, setPage, setLimit, setQ, reload }
+ * @returns {Object} { users, loading, page, limit, total, setPage, setLimit, setQuery, reload }
  */
 import { useEffect, useState, useCallback } from 'react';
+
 import { User } from '../../domain/models/User';
 import { UserApiAdapter } from '../../adapters/api/UserApiAdapter';
 
@@ -15,7 +16,7 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
   const [users, setUsers] = useState<User[]>([]);
   const [page, setPage] = useState(initialPage);
   const [limit, setLimit] = useState(initialLimit);
-  const [q, setQ] = useState<string | undefined>(undefined);
+  const [query, setQuery] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(false);
   const [total, setTotal] = useState<number | undefined>(undefined);
 
@@ -25,7 +26,7 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const resp = await adapter.list({ page, limit, q });
+      const resp = await adapter.list({ page, limit, query });
       setUsers(resp.data);
       if (resp.total) setTotal(resp.total);
     } catch (err) {
@@ -34,7 +35,7 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
     } finally {
       setLoading(false);
     }
-  }, [page, limit, q]);
+  }, [page, limit, query]);
 
   useEffect(() => {
     load();
@@ -48,7 +49,7 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
     total,
     setPage,
     setLimit,
-    setQ,
+    setQuery,
     reload: load
   };
 };

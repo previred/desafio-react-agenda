@@ -4,13 +4,14 @@
  * @module components/UsersList
  */
 import React, { useState } from 'react';
-import { List, Avatar, Input, Button, Pagination, Popconfirm, message, Row, Col } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
-import { useUsersContext } from '../../application/hooks/useUsersContext';
+import { List, Avatar, Input, Button, Pagination, Popconfirm, message, Row, Col } from 'antd';
+
 import ConnectedUserForm from '../ConnectedUserForm';
+import { useUsersContext } from '../../application/hooks';
 
 const UsersList: React.FC = () => {
-  const { users, loading, page, limit, total, setPage, setQ, reload, deleteUser } = useUsersContext();
+  const { users, loading, page, limit, total, setPage, setQuery, reload, deleteUser } = useUsersContext();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | string | null>(null);
 
@@ -19,7 +20,7 @@ const UsersList: React.FC = () => {
    * @param {string} val
    */
   const onSearch = (val: string) => {
-    setQ(val || undefined);
+    setQuery(val || undefined);
     // reset to first page when searching
     setPage(1);
   };
