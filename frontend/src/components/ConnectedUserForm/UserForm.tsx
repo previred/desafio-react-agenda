@@ -38,15 +38,15 @@ const UserForm: React.FC<UserFormProps> = ({ initialValues, onSubmit, onCancel, 
       </Item>
 
       <Item>
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Button onClick={onCancel} style={{ marginRight: 8 }}>
+        <div className="form-actions">
+          <Button onClick={onCancel} className="form-action-cancel">
             Cancelar
           </Button>
-          <Button type="primary" htmlType="submit" loading={submitting}>
+          <Button type="primary" htmlType="submit" loading={submitting} className="form-action-submit">
             Guardar
           </Button>
         </div>
-      </Item>
+      </Item> 
     </Form>
   );
 };

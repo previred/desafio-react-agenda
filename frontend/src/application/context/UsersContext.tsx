@@ -64,8 +64,19 @@ export const UsersProvider: React.FC = ({ children }) => {
     setLoading(true);
     try {
       const resp = await adapter.list({ page, limit, query });
+      // Ensure we always set total (including 0)
+      const totalResp = resp.total ?? 0;
+      setTotal(totalResp);
+
+      // If current page is out of range after the data change, move to the last available page
+      const maxPage = Math.max(1, Math.ceil(totalResp / limit || 1));
+      if (page > maxPage) {
+        setPage(maxPage);
+        // returning here: changing page will trigger load() again via effect
+        return;
+      }
+
       setUsers(resp.data);
-      if (resp.total) setTotal(resp.total);
     } finally {
       setLoading(false);
     }

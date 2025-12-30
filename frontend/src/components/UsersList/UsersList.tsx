@@ -5,7 +5,7 @@
  */
 import React, { useState } from 'react';
 import { EditOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
-import { List, Avatar, Input, Button, Pagination, Popconfirm, message, Row, Col } from 'antd';
+import { List, Avatar, Input, Button, Pagination, Popconfirm, message, Row, Col, Grid } from 'antd';
 
 import ConnectedUserForm from '../ConnectedUserForm';
 import { useUsersContext } from '../../application/hooks';
@@ -14,6 +14,7 @@ const UsersList: React.FC = () => {
   const { users, loading, page, limit, total, setPage, setQuery, reload, deleteUser } = useUsersContext();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | string | null>(null);
+  const screens = Grid.useBreakpoint();
 
   /**
    * Handle search input submission
@@ -58,12 +59,12 @@ const UsersList: React.FC = () => {
 
   return (
     <div>
-      <Row justify="space-between" align="middle" style={{ marginBottom: 16 }}>
-        <Col>
-          <Input.Search placeholder="Buscar" onSearch={onSearch} allowClear style={{ width: 360 }} />
+      <Row justify="space-between" align="middle" style={{ marginBottom: 16 }} wrap>
+        <Col xs={24} sm={16} md={12} lg={10} style={{ marginBottom: 8 }}>
+          <Input.Search placeholder="Buscar" onSearch={onSearch} allowClear style={{ width: '100%', maxWidth: 360 }} />
         </Col>
-        <Col>
-          <Button type="primary" onClick={openCreate} icon={<PlusOutlined />}>
+        <Col xs={24} sm={8} style={{ textAlign: screens.md ? 'right' : 'left' }}>
+          <Button type="primary" onClick={openCreate} icon={<PlusOutlined />} style={{ width: screens.md ? 'auto' : '100%' }}>
             Agregar Contacto
           </Button>
         </Col>
@@ -86,9 +87,9 @@ const UsersList: React.FC = () => {
             style={{ padding: 16, borderRadius: 6, marginBottom: 8 }}
           >
             <List.Item.Meta
-              avatar={<Avatar src={item.photo} size={64} />}
+              avatar={<Avatar src={item.photo} size={screens.md ? 64 : 48} />}
               title={<div style={{ fontWeight: 700 }}>{item.name}</div>}
-              description={<div style={{ marginTop: 8, color: '#666', maxWidth: 680 }}>{item.description}</div>}
+              description={<div className="user-desc" style={{ marginTop: 8, color: '#666' }}>{item.description}</div>}
             />
           </List.Item>
         )}
