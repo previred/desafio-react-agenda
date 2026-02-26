@@ -1,0 +1,24 @@
+.app-btn {
+  font-weight: 600;
+  border-radius: 6px;
+  font-size: 1rem;
+  border: none;
+}
+
+/* Color variant: Gray (default) */
+.app-btn.btn-gray {
+  background-color: var(--color-gray);
+  color: var(--color-gray-light);
+}
+
+/* Color variant: Blue */
+.app-btn.btn-blue {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Color variant: Red */
+.app-btn.btn-red {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
